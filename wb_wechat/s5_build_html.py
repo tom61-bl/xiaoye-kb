@@ -287,7 +287,13 @@ a:hover{text-decoration:underline}
 }
 .pcard:hover{border-color:var(--accent)}
 .pcard.in-compare{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-tint)}
-.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:7px}
+.pcard-main{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.pcard-thumb{
+  width:76px;height:76px;flex:0 0 76px;border-radius:8px;
+  object-fit:cover;background:var(--surface-alt);border:1px solid var(--border);
+}
+.pcard-head-col{flex:1;min-width:0}
+.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
 .pcard-name{font-size:15px;font-weight:600;color:var(--ink);line-height:1.38}
 .pcard-badges{display:flex;align-items:center;gap:5px;flex-shrink:0}
 .pcard-price{
@@ -368,9 +374,9 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
 /* ---------- 底部对比浮条 ---------- */
 .compare-tray{
   position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);
-  z-index:35;background:var(--ink);color:#fff;border-radius:999px;
+  z-index:35;background:#1C201E;color:#F5F6F4;border:1px solid rgba(255,255,255,.14);border-radius:999px;
   padding:8px 10px 8px 18px;display:flex;align-items:center;gap:12px;
-  box-shadow:0 10px 30px rgba(0,0,0,.22);transition:transform .22s ease;max-width:94vw;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .22s ease;max-width:94vw;
 }
 .compare-tray.show{transform:translateX(-50%) translateY(0)}
 .tray-info{font-size:13px;white-space:nowrap}
@@ -488,6 +494,17 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
   background:var(--accent);border-radius:4px;padding:1px 7px;
 }
 .art-body .price-hl{color:var(--price);font-weight:600}
+.item-imgs{
+  display:flex;gap:8px;overflow-x:auto;margin:8px 0 12px;padding-bottom:2px;
+}
+.item-imgs img{
+  height:148px;width:auto;max-width:220px;object-fit:cover;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface-alt);flex-shrink:0;
+}
+.cmp-thumb{
+  width:88px;height:88px;object-fit:cover;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface-alt);display:block;margin-bottom:6px;
+}
 
 .toast{
   position:fixed;top:20px;right:24px;z-index:80;background:var(--ink);color:#fff;
@@ -1147,14 +1164,19 @@ function renderProductCard(p, hlTerms) {
 
   return `
     <article class="pcard ${inCmp?'in-compare':''}" onclick="openProduct(${p.id})">
-      <div class="pcard-top">
-        <div class="pcard-name">${highlightTerms(p.name, hlTerms)}</div>
-        <div class="pcard-badges">
-          ${(p.rec_count || 1) >= 2 ? `<span class="pcard-rep">${p.rec_count}次推荐</span>` : ''}
-          ${priceStr ? `<span class="pcard-price">${esc(priceStr)}</span>` : ''}
+      <div class="pcard-main">
+        ${p.img ? `<img class="pcard-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">` : ''}
+        <div class="pcard-head-col">
+          <div class="pcard-top">
+            <div class="pcard-name">${highlightTerms(p.name, hlTerms)}</div>
+            <div class="pcard-badges">
+              ${(p.rec_count || 1) >= 2 ? `<span class="pcard-rep">${p.rec_count}次推荐</span>` : ''}
+              ${priceStr ? `<span class="pcard-price">${esc(priceStr)}</span>` : ''}
+            </div>
+          </div>
+          <div class="pcard-tags">${tagsHtml}</div>
         </div>
       </div>
-      <div class="pcard-tags">${tagsHtml}</div>
       <div class="pcard-quote">${highlightTerms(quoteText, hlTerms)}</div>
       <div class="pcard-who">${esc(p.who_for || '')}</div>
       <div class="pcard-foot">
@@ -1419,6 +1441,7 @@ function openCompareModal() {
     return;
   }
   const rows = [
+    ['商品实拍', p => p.img ? `<img class="cmp-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">` : '<span style="color:var(--ink-muted)">暂无图片</span>'],
     ['商品名', p => `<strong>${esc(p.name)}</strong>`],
     ['参考价格', p => formatPrice(p) ? `<span class="pcard-price">${esc(formatPrice(p))}</span>` : '<span style="color:var(--ink-muted)">原文未标价</span>'],
     ['推荐次数', p => (p.rec_count || 1) >= 2 ? `<span class="pcard-rep">被推荐 ${p.rec_count} 次</span>` : '1 次'],
@@ -1510,7 +1533,9 @@ function openDrawerShell() {
   document.body.style.overflow = 'hidden';
 }
 
-function formatArticleBody(text, hlTerms, focusItemNo) {
+function formatArticleBody(text, hlTerms, focusItemNo, items = []) {
+  const imgsByNo = {};
+  (items || []).forEach(it => { if (it.imgs && it.imgs.length) imgsByNo[String(it.no)] = it.imgs; });
   const lines = (text || '').split('\n');
   const blocks = [];
   let curItemNo = null, curItemLines = [], introLines = [];
@@ -1526,9 +1551,12 @@ function formatArticleBody(text, hlTerms, focusItemNo) {
     const isFocus = focusItemNo && Number(curItemNo) === Number(focusItemNo);
     const titleLine = curItemLines[0] || '';
     const m = titleLine.match(/^\s*(\d{1,2})\s*[、.．]\s*(.*)$/);
+    const itemImgs = imgsByNo[String(curItemNo)] || [];
+    const imgsHtml = itemImgs.length ? `<div class="item-imgs">${itemImgs.map(u => `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">`).join('')}</div>` : '';
     blocks.push(`
       <div class="item-block ${isFocus ? 'focus-item' : ''}" id="art-item-${curItemNo}">
         <div class="item-h"><span class="item-no">${esc(m ? m[1] : curItemNo)}</span><span>${highlightTerms(m ? m[2] : titleLine, hlTerms)}</span></div>
+        ${imgsHtml}
         ${renderParagraphs(curItemLines.slice(1), hlTerms)}
       </div>`);
     curItemNo = null; curItemLines = [];
@@ -1624,7 +1652,7 @@ async function openArticle(id, focusItemNo = 0, prodId = null) {
         <a href="${esc(a.url)}" target="_blank" rel="noopener">微信原文 ↗</a>
       </div>
       ${tocHtml}
-      <div class="art-body">${formatArticleBody(a.text, hlTerms, focusItemNo)}</div>`;
+      <div class="art-body">${formatArticleBody(a.text, hlTerms, focusItemNo, a.items || [])}</div>`;
 
     const scroller = document.getElementById('drawerBody');
     if (focusItemNo) setTimeout(() => jumpToItem(focusItemNo), 60);

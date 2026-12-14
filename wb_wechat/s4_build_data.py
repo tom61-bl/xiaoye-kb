@@ -3,10 +3,12 @@
 import json, re, glob
 from pathlib import Path
 from datetime import datetime
-from collections import defaultdict
+from collections import defaultdict, Counter
+from html.parser import HTMLParser
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "data" / "articles"
+RAW_DIR = ROOT / "data" / "raw"
 WEB_DATA = ROOT.parent / "web_data"
 
 ITEM_RE = re.compile(r"^\s*(\d{1,2})\s*[、.．]\s*(.{1,40})$")
@@ -345,6 +347,132 @@ def is_item_line(ln):
     return int(m.group(1)), name
 
 
+class _WxImageExtractor(HTMLParser):
+    """按原文 DOM 顺序提取每条商品标题下方的实拍图片。"""
+    def __init__(self):
+        super().__init__()
+        self.in_js = False
+        self.depth = 0
+        self.skip = 0
+        self.events = []
+        self.cur_text = []
+
+    def flush_text(self):
+        t = "".join(self.cur_text).replace("\u200b", "").replace("\xa0", " ")
+        t = re.sub(r"[ \t]+", " ", t).strip()
+        if t:
+            self.events.append(("text", t))
+        self.cur_text = []
+
+    def handle_starttag(self, tag, attrs):
+        ad = dict(attrs)
+        if not self.in_js and ad.get("id") == "js_content":
+            self.in_js = True
+            self.depth = 1
+            return
+        if not self.in_js:
+            return
+        self.depth += 1
+        if tag in ("script", "style", "svg"):
+            self.skip += 1
+            return
+        if self.skip:
+            return
+        if tag in ("section", "p", "div", "br", "li", "h1", "h2", "h3", "h4", "blockquote"):
+            self.flush_text()
+        if tag == "img":
+            src = ad.get("data-src") or ad.get("src") or ""
+            if src.startswith("//"):
+                src = "https:" + src
+            if "mmbiz.qpic.cn" in src:
+                self.flush_text()
+                self.events.append(("img", {
+                    "src": src,
+                    "w": ad.get("data-w", ""),
+                    "ratio": ad.get("data-ratio", ""),
+                    "type": ad.get("data-type", ""),
+                }))
+
+    def handle_endtag(self, tag):
+        if not self.in_js:
+            return
+        if tag in ("script", "style", "svg") and self.skip:
+            self.skip -= 1
+        if not self.skip and tag in ("section", "p", "div", "li", "h1", "h2", "h3", "h4", "blockquote"):
+            self.flush_text()
+        self.depth -= 1
+        if self.depth <= 0:
+            self.flush_text()
+            self.in_js = False
+
+    def handle_data(self, data):
+        if self.in_js and not self.skip:
+            self.cur_text.append(data)
+
+
+def _is_good_product_img(meta, boilerplate_urls):
+    src = meta["src"]
+    if src in boilerplate_urls:
+        return False
+    try:
+        if meta["w"] and float(meta["w"]) < 240:
+            return False
+    except ValueError:
+        pass
+    try:
+        if meta["ratio"]:
+            r = float(meta["ratio"])
+            # 过滤极端长条分隔线或超长截图
+            if r < 0.35 or r > 2.3:
+                return False
+    except ValueError:
+        pass
+    return True
+
+
+def build_image_index():
+    """扫描 raw/*.html，过滤全库高频装饰图，提取每篇文章每个编号条目的图片列表。"""
+    if not RAW_DIR.exists():
+        return {}
+    raw_files = sorted(RAW_DIR.glob("*.html"))
+    url_art_count = Counter()
+    raw_cache = {}
+    for f in raw_files:
+        s = f.read_text(encoding="utf-8", errors="ignore")
+        raw_cache[f.stem] = s
+        for u in set(re.findall(r'data-src="(https://mmbiz\.qpic\.cn/[^"]+)"', s)):
+            url_art_count[u] += 1
+    boilerplate = {u for u, c in url_art_count.items() if c >= 3}
+
+    img_map = {}
+    for msgid, html_str in raw_cache.items():
+        parser = _WxImageExtractor()
+        parser.feed(html_str)
+        by_no = {}
+        cur_no = None
+        for kind, val in parser.events:
+            if kind == "text":
+                hit = is_item_line(val)
+                if hit:
+                    cur_no = hit[0]
+                    by_no.setdefault(cur_no, [])
+                elif cur_no is not None and re.search(r"(往期|上期|传送门|Vol\s|「.*」$|点击)", val) and len(val) < 40:
+                    cur_no = None
+            elif kind == "img" and cur_no is not None:
+                if _is_good_product_img(val, boilerplate):
+                    by_no[cur_no].append(val)
+
+        # 每条商品优先选非 gif 的清晰图，最多保留 3 张
+        clean_by_no = {}
+        for no, metas in by_no.items():
+            non_gif = [m["src"] for m in metas if m.get("type") != "gif"]
+            chosen = non_gif if non_gif else [m["src"] for m in metas]
+            if chosen:
+                clean_by_no[no] = chosen[:3]
+        img_map[msgid] = clean_by_no
+    return img_map
+
+
 def build():
     arts = []
     for f in sorted(glob.glob(str(OUT / "*.json"))):
@@ -354,6 +482,7 @@ def build():
         arts.append(d)
 
     arts.sort(key=lambda x: x.get("ts") or 0, reverse=True)
+    img_index = build_image_index()
 
     articles, raw_products = [], []
     for a in arts:
@@ -383,6 +512,7 @@ def build():
             prices = extract_prices(it["name"] + " " + desc)
             tags = tag_categories(it["name"], desc, a.get("album", ""))
             scenes = tag_scenes(it["name"] + " " + desc, a["title"], a.get("album", ""))
+            item_imgs = img_index.get(a["msgid"], {}).get(it["no"], [])
             for tg in tags:
                 art_cat_counts[tg] = art_cat_counts.get(tg, 0) + 1
             clean_items.append({
@@ -392,6 +522,7 @@ def build():
                 "prices": prices,
                 "tags": tags,
                 "scenes": scenes,
+                "imgs": item_imgs,
             })
             raw_products.append({
                 "no": it["no"],
@@ -405,6 +536,7 @@ def build():
                 "ts": a.get("ts") or 0,
                 "tags": tags,
                 "scenes": scenes,
+                "imgs": item_imgs,
             })
 
         art_scenes = tag_scenes(a["text"][:1500], a["title"], a.get("album", ""))
@@ -448,7 +580,10 @@ def build():
         all_desc_parts = []
         mentions = []
         seen_art = set()
+        best_img = ""
         for g in grp:
+            if not best_img and g.get("imgs"):
+                best_img = g["imgs"][0]
             for pr in g["prices"]:
                 if pr not in all_prices:
                     all_prices.append(pr)
@@ -492,6 +627,7 @@ def build():
             "id": pid,
             "no": primary["no"],
             "name": primary["name"],
+            "img": best_img,
             "quote": quote,
             "who_for": who_for,
             "highlights": highlights,
@@ -571,7 +707,8 @@ def build():
     )
 
     rep_cnt = sum(1 for p in products if p["rec_count"] >= 2)
-    print(f"articles={len(articles)} raw_products={len(raw_products)} unique_products={len(products)} repurchased={rep_cnt}")
+    with_img = sum(1 for p in products if p.get("img"))
+    print(f"articles={len(articles)} raw_products={len(raw_products)} unique_products={len(products)} repurchased={rep_cnt} with_img={with_img}")
     print(f"catalog.json={catalog_path.stat().st_size/1024:.1f} KB (split articles={len(articles)} files)")
     return full_payload
 

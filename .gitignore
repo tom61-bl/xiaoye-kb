@@ -1,0 +1,8 @@
+.venv/
+.workbuddy/
+__pycache__/
+*.pyc
+wb_wechat/cache/
+wb_wechat/data/raw/
+wb_wechat/data/articles/
+宵夜的呓语-知识库.html

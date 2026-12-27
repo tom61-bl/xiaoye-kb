@@ -4,56 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>宵夜的呓语 · 买手好物检索库</title>
+<meta name="description" content="宵夜的呓语公众号 167 篇深度评测与 1,542 件好物（去重 1,338 款）的离线可检索目录：支持语义扩展检索、12 大品类与 10 大送礼/生活场景筛选、反复回购榜、同屏横评对比与心愿单。">
+<meta name="theme-color" content="#1B4D3E">
+<link rel="canonical" href="https://tom61-bl.github.io/xiaoye-kb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="宵夜的呓语 · 好物检索库">
+<meta property="og:title" content="宵夜的呓语 · 买手好物检索库（167 篇文章 · 1,542 件好物）">
+<meta property="og:description" content="高信噪比买手好物决策台：语义检索、场景与品类速查、反复回购榜、2–4 件同屏横评对比与抽屉式原文阅读。">
+<meta property="og:url" content="https://tom61-bl.github.io/xiaoye-kb/">
+<meta property="og:image" content="https://tom61-bl.github.io/xiaoye-kb/docs/assets/preview-kb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="宵夜的呓语 · 买手好物检索库">
+<meta name="twitter:description" content="167 篇深度评测 · 1,542 件好物（去重 1,338 款）· 毫秒级前端语义检索与同屏横评。">
+<meta name="twitter:image" content="https://tom61-bl.github.io/xiaoye-kb/docs/assets/preview-kb.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D3E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F4EF' font-family='Georgia,serif' font-size='34' font-weight='700'%3E宵%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="web_data/catalog.json" as="fetch" crossorigin>
 <style>
 :root{
-  --canvas:#F7F7F5;
+  --canvas:#F6F4EF;
   --surface:#FFFFFF;
-  --surface-alt:#F1F2EE;
-  --ink:#181A1B;
-  --ink-sub:#5A6066;
-  --ink-muted:#858C94;
-  --border:#E4E6E3;
-  --border-strong:#CFD4CE;
-  --accent:#1F5E4B;
-  --accent-hover:#17493A;
-  --accent-tint:#EAF3EF;
-  --accent-ink:#144435;
-  --price:#B54A1C;
-  --price-bg:#FDF1EB;
-  --gold:#8C5A11;
-  --gold-bg:#FCF4E4;
-  --mark:#FDE89B;
-  --mark-ink:#181A1B;
-  --backdrop:rgba(24,26,27,.45);
+  --surface-alt:#EFECE4;
+  --ink:#1A1D1B;
+  --ink-sub:#525854;
+  --ink-muted:#7E8580;
+  --border:#E4DFD4;
+  --border-strong:#CFC8B9;
+  --accent:#1B4D3E;
+  --accent-hover:#143B2F;
+  --accent-tint:#E7F1ED;
+  --accent-ink:#133B2E;
+  --price:#B84A24;
+  --price-bg:#FDF0EA;
+  --gold:#8E6118;
+  --gold-bg:#FBF3E2;
+  --mark:#FCE492;
+  --mark-ink:#1A1D1B;
+  --backdrop:rgba(20,23,21,.46);
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman",serif;
   --radius-sm:6px;
   --radius-md:10px;
   --radius-lg:14px;
 }
 [data-theme="dark"]{
-  --canvas:#121413;
-  --surface:#1A1D1B;
-  --surface-alt:#222624;
+  --canvas:#111412;
+  --surface:#181C19;
+  --surface-alt:#212723;
   --ink:#ECEEEB;
-  --ink-sub:#A8B0AC;
-  --ink-muted:#79827D;
-  --border:#2B302D;
-  --border-strong:#3C443F;
-  --accent:#4BA68A;
-  --accent-hover:#5CB89B;
-  --accent-tint:#1C2D27;
-  --accent-ink:#8AD6BE;
-  --price:#E58A5E;
-  --price-bg:#2E211A;
-  --gold:#E0B262;
-  --gold-bg:#2C2518;
+  --ink-sub:#A7B0AA;
+  --ink-muted:#7B857F;
+  --border:#2A302C;
+  --border-strong:#3B443E;
+  --accent:#52B093;
+  --accent-hover:#64C2A5;
+  --accent-tint:#1B2E27;
+  --accent-ink:#8FD9C2;
+  --price:#E68B60;
+  --price-bg:#2E2019;
+  --gold:#E2B66A;
+  --gold-bg:#2C2416;
   --mark:#635017;
   --mark-ink:#FFF7DC;
-  --backdrop:rgba(0,0,0,.66);
+  --backdrop:rgba(0,0,0,.68);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%}
+html,body{margin:0;padding:0;min-height:100%;overflow-x:clip}
 body{
   background:var(--canvas);
   color:var(--ink);
@@ -61,35 +76,51 @@ body{
   font-size:14px;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 button,input,select{font-family:inherit;color:inherit}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
 
-.app{display:flex;min-height:100vh}
+.app{display:flex;min-height:100vh;width:100%;max-width:100vw}
 
 /* ---------- 左侧导航栏 ---------- */
+.rail-backdrop{
+  display:none;position:fixed;inset:0;background:var(--backdrop);z-index:24;
+}
+.rail-backdrop.open{display:block}
 .rail{
-  width:246px;flex:0 0 246px;
+  width:252px;flex:0 0 252px;
   background:var(--surface);border-right:1px solid var(--border);
   position:sticky;top:0;height:100vh;
-  display:flex;flex-direction:column;z-index:20;
+  display:flex;flex-direction:column;z-index:25;
 }
 .rail-head{
-  padding:20px 18px 14px;border-bottom:1px solid var(--border);
+  padding:20px 18px 15px;border-bottom:1px solid var(--border);
   display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
 }
-.brand-title{margin:0;font-size:17px;font-weight:700;letter-spacing:.02em;cursor:pointer}
-.brand-meta{margin-top:4px;font-size:12px;color:var(--ink-muted)}
+.brand-btn{
+  border:0;background:none;padding:0;text-align:left;cursor:pointer;min-width:0;
+}
+.brand-title{
+  margin:0;font-family:var(--serif);font-size:18px;font-weight:700;
+  letter-spacing:.03em;color:var(--ink);line-height:1.25;
+}
+.brand-meta{margin-top:4px;font-size:12px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
 .icon-btn{
   border:1px solid var(--border);background:var(--surface);color:var(--ink-sub);
-  width:30px;height:30px;border-radius:var(--radius-sm);cursor:pointer;
+  width:32px;height:32px;border-radius:var(--radius-sm);cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+  transition:border-color .14s,color .14s,background .14s;
 }
-.icon-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-tint)}
 
 .rail-scroll{flex:1;overflow-y:auto;padding:12px 10px 36px}
-.rail-scroll::-webkit-scrollbar{width:6px}
+.rail-scroll::-webkit-scrollbar{width:5px}
 .rail-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
 .nav-group{margin-bottom:18px}
@@ -110,26 +141,27 @@ a:hover{text-decoration:underline}
 
 .search-header{
   position:sticky;top:0;z-index:15;
-  background:color-mix(in srgb,var(--canvas) 93%,transparent);
+  background:color-mix(in srgb,var(--canvas) 94%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
   padding:14px 28px 12px;
 }
 .search-row{max-width:1140px;display:flex;align-items:center;gap:10px}
 .mobile-menu-btn{
-  display:none;border:1px solid var(--border);background:var(--surface);
-  border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;cursor:pointer;
+  display:none;border:1px solid var(--border-strong);background:var(--surface);
+  border-radius:var(--radius-md);height:42px;padding:0 12px;font-size:13px;
+  font-weight:500;cursor:pointer;flex-shrink:0;
 }
-.search-box{position:relative;flex:1;display:flex;align-items:center}
+.search-box{position:relative;flex:1;min-width:0;display:flex;align-items:center}
 .search-icon{position:absolute;left:14px;color:var(--ink-muted);pointer-events:none;font-size:15px}
 .search-box input{
   width:100%;height:42px;border:1px solid var(--border-strong);background:var(--surface);
-  border-radius:var(--radius-md);padding:0 74px 0 40px;font-size:14.5px;outline:none;
+  border-radius:var(--radius-md);padding:0 90px 0 40px;font-size:14.5px;outline:none;
   transition:border-color .15s,box-shadow .15s;
 }
 .search-box input::placeholder{color:var(--ink-muted)}
 .search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
 .search-clear{
-  position:absolute;right:40px;border:0;background:var(--surface-alt);color:var(--ink-sub);
+  position:absolute;right:54px;border:0;background:var(--surface-alt);color:var(--ink-sub);
   width:22px;height:22px;border-radius:50%;font-size:12px;cursor:pointer;
   display:none;align-items:center;justify-content:center;
 }
@@ -137,101 +169,118 @@ a:hover{text-decoration:underline}
 .search-kbd{
   position:absolute;right:12px;font-size:11px;color:var(--ink-muted);
   border:1px solid var(--border);background:var(--canvas);border-radius:4px;
-  padding:1px 6px;pointer-events:none;
+  padding:1px 6px;pointer-events:none;font-variant-numeric:tabular-nums;
 }
 
 .header-act-btn{
   height:42px;border:1px solid var(--border-strong);background:var(--surface);
   color:var(--ink);border-radius:var(--radius-md);padding:0 14px;font-size:13px;
-  font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  white-space:nowrap;flex-shrink:0;transition:border-color .14s,color .14s;
 }
 .header-act-btn:hover{border-color:var(--accent);color:var(--accent)}
 .badge-num{
   background:var(--accent);color:#fff;border-radius:999px;
-  padding:1px 7px;font-size:11px;font-weight:600;
+  padding:1px 7px;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;
 }
 
 .quick-bar{
-  max-width:1140px;margin-top:9px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  max-width:1140px;margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;
 }
-.quick-label{font-size:12px;color:var(--ink-muted);margin-right:2px}
+.quick-label{font-size:12px;color:var(--ink-muted);margin-right:2px;flex-shrink:0}
 .qpill{
   border:1px solid var(--border);background:var(--surface);color:var(--ink-sub);
-  border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;
-  transition:border-color .12s,color .12s,background .12s;
+  border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;white-space:nowrap;
+  transition:border-color .12s,color .12s,background .12s;flex-shrink:0;
 }
 .qpill:hover{border-color:var(--accent);color:var(--accent)}
 .qpill.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
-.canvas-body{max-width:1196px;width:100%;padding:22px 28px 96px}
+.canvas-body{max-width:1196px;width:100%;padding:24px 28px 96px}
 
-/* ---------- 首页 ---------- */
+/* ---------- 首页：杂志目录式 Hero ---------- */
 .hero-intro{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
-  padding:22px 24px;margin-bottom:22px;display:flex;flex-wrap:wrap;
-  align-items:center;justify-content:space-between;gap:16px;
+  padding:26px 28px;margin-bottom:24px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;
 }
-.hero-intro h2{margin:0 0 6px;font-size:20px;font-weight:700}
-.hero-intro p{margin:0;color:var(--ink-sub);font-size:13.5px;max-width:620px}
-.hero-stats{display:flex;gap:22px}
-.stat-box{text-align:right}
-.stat-box .num{font-size:22px;font-weight:700;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
-.stat-box .lbl{font-size:12px;color:var(--ink-muted)}
+.hero-intro h2{
+  margin:0 0 8px;font-family:var(--serif);font-size:24px;font-weight:700;
+  line-height:1.3;letter-spacing:.01em;color:var(--ink);
+}
+.hero-intro p{margin:0;color:var(--ink-sub);font-size:13.5px;max-width:60ch;line-height:1.68}
+.hero-stats{
+  display:flex;align-items:stretch;border-left:1px solid var(--border);padding-left:24px;gap:22px;
+}
+.stat-box{text-align:left;min-width:68px}
+.stat-box .num{
+  font-family:var(--serif);font-size:25px;font-weight:700;color:var(--accent);
+  line-height:1.15;font-variant-numeric:tabular-nums;
+}
+.stat-box .lbl{font-size:12px;color:var(--ink-muted);margin-top:3px}
 
-.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px;gap:12px}
-.section-head h3{margin:0;font-size:16px;font-weight:700}
-.section-head .sub{font-size:12.5px;color:var(--ink-muted);font-weight:400;margin-left:6px}
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:26px 0 13px;gap:12px;flex-wrap:wrap;
+}
+.section-head h3{
+  margin:0;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);
+}
+.section-head .sub{
+  font-family:var(--sans);font-size:12.5px;color:var(--ink-muted);font-weight:400;margin-left:8px;
+}
 .link-btn{border:0;background:none;color:var(--accent);font-size:13px;font-weight:500;cursor:pointer;padding:2px 4px}
 .link-btn:hover{text-decoration:underline}
 
-.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(204px,1fr));gap:10px}
 .scene-card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:13px 15px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s;
+  padding:14px 16px;cursor:pointer;text-align:left;transition:border-color .14s,background .14s;
 }
 .scene-card:hover{border-color:var(--accent);background:var(--accent-tint)}
 .scene-card .stitle{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .scene-card .sdesc{font-size:12px;color:var(--ink-muted);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scene-card .smeta{font-size:12px;color:var(--accent-ink);font-weight:500}
+.scene-card .smeta{font-size:12px;color:var(--accent-ink);font-weight:500;font-variant-numeric:tabular-nums}
 
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:8px}
 .cat-card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  transition:border-color .14s,background .14s;
 }
-.cat-card:hover{border-color:var(--accent)}
+.cat-card:hover{border-color:var(--accent);background:var(--accent-tint)}
 .cat-card .cname{font-size:13.5px;font-weight:600;color:var(--ink)}
 .cat-card .ccnt{font-size:12px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
 
 /* ---------- 决策辅助区：意图条 + 买手速选指南 + 二级细分 ---------- */
 .intent-banner{
-  background:var(--accent-tint);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+  background:var(--accent-tint);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
   color:var(--accent-ink);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:12px;
   font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
 }
 .intent-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .intent-chip{
-  background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+  background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
   color:var(--accent-ink);border-radius:999px;padding:1px 9px;font-size:11.5px;
 }
 
 .quick-picks{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:13px 16px;margin-bottom:14px;
+  padding:14px 16px;margin-bottom:14px;
 }
 .qp-head{
   font-size:12.5px;font-weight:700;color:var(--ink-sub);margin-bottom:10px;
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .qp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .qp-item{
   border:1px solid var(--border);background:var(--canvas);border-radius:var(--radius-sm);
-  padding:10px 12px;cursor:pointer;text-align:left;transition:border-color .15s;
+  padding:11px 13px;cursor:pointer;text-align:left;transition:border-color .14s;
 }
 .qp-item:hover{border-color:var(--accent)}
 .qp-role{font-size:11.5px;font-weight:600;color:var(--accent);margin-bottom:3px}
 .qp-name{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qp-meta{font-size:12px;color:var(--ink-muted)}
+.qp-meta{font-size:12px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .subfacet-bar{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px;
@@ -254,13 +303,14 @@ a:hover{text-decoration:underline}
   border:0;background:transparent;color:var(--ink-sub);padding:5px 12px;
   border-radius:4px;font-size:13px;cursor:pointer;font-weight:500;
 }
-.seg-tabs button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.seg-tabs button.on{background:var(--surface);color:var(--ink);font-weight:600}
 .controls-right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.latency-tag{font-size:11.5px;color:var(--ink-muted);font-variant-numeric:tabular-nums;padding:0 4px}
 .ctrl-select,.ctrl-btn{
   border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-sm);
   padding:6px 10px;font-size:12.5px;color:var(--ink-sub);cursor:pointer;
 }
-.ctrl-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl-btn:hover,.ctrl-select:hover{border-color:var(--accent);color:var(--accent)}
 .active-filter{
   display:inline-flex;align-items:center;gap:6px;background:var(--surface);
   border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
@@ -269,38 +319,38 @@ a:hover{text-decoration:underline}
 .active-filter button{border:0;background:none;color:inherit;cursor:pointer;padding:0;font-size:13px;line-height:1}
 
 /* ---------- 结构化好物卡片 ---------- */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:12px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(322px,1fr));gap:13px}
 .pcard{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:14px 16px 12px;cursor:pointer;display:flex;flex-direction:column;
-  transition:border-color .15s;position:relative;
+  padding:15px 16px 12px;cursor:pointer;display:flex;flex-direction:column;
+  transition:border-color .14s;position:relative;min-width:0;
 }
 .pcard:hover{border-color:var(--accent)}
 .pcard.in-compare{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-tint)}
-.pcard-main{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.pcard-main{display:flex;gap:13px;align-items:flex-start;margin-bottom:9px}
 .pcard-thumb{
-  width:76px;height:76px;flex:0 0 76px;border-radius:8px;
+  width:84px;height:84px;flex:0 0 84px;border-radius:8px;
   object-fit:cover;background:var(--surface-alt);border:1px solid var(--border);
 }
 .pcard-head-col{flex:1;min-width:0}
 .pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
-.pcard-name{font-size:15px;font-weight:600;color:var(--ink);line-height:1.38}
-.pcard-badges{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.pcard-name{font-size:15px;font-weight:600;color:var(--ink);line-height:1.38;word-break:break-word}
+.pcard-badges{display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .pcard-price{
   font-size:12px;font-weight:600;color:var(--price);background:var(--price-bg);
-  padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
+  padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .pcard-rep{
   font-size:11.5px;font-weight:600;color:var(--gold);background:var(--gold-bg);
   padding:2px 7px;border-radius:999px;white-space:nowrap;
 }
 
-.pcard-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag-sub{font-size:11.5px;padding:1px 7px;border-radius:4px;background:var(--accent-tint);color:var(--accent-ink);font-weight:500}
 .tag-hl{font-size:11.5px;padding:1px 7px;border-radius:4px;background:var(--surface-alt);color:var(--ink-sub)}
 
 .pcard-quote{
-  font-size:13px;color:var(--ink);line-height:1.62;margin-bottom:6px;
+  font-size:13px;color:var(--ink);line-height:1.64;margin-bottom:6px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .pcard-who{
@@ -311,7 +361,7 @@ a:hover{text-decoration:underline}
   border-top:1px solid var(--border);padding-top:9px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-muted);
 }
-.pcard-art{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.pcard-art{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .card-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
 .mini-btn{
   border:1px solid var(--border);background:var(--surface);color:var(--ink-sub);
@@ -329,20 +379,20 @@ a:hover{text-decoration:underline}
 .secondary-toggle{
   width:100%;border:0;background:var(--surface-alt);color:var(--ink-sub);
   padding:11px 16px;font-size:13px;font-weight:500;cursor:pointer;
-  display:flex;align-items:center;justify-content:space-between;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;
 }
 .secondary-toggle:hover{color:var(--ink)}
 .secondary-content{padding:14px 16px;border-top:1px solid var(--border)}
 
 /* ---------- 文章卡片 ---------- */
-.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:11px}
 .acard{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:14px 16px;cursor:pointer;transition:border-color .15s;
+  padding:15px 17px;cursor:pointer;transition:border-color .14s;min-width:0;
 }
 .acard:hover{border-color:var(--accent)}
-.acard-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.45;margin-bottom:6px}
-.acard-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--ink-muted);margin-bottom:8px}
+.acard-title{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.45;margin-bottom:6px}
+.acard-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--ink-muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
 .acard-album{background:var(--surface-alt);color:var(--ink-sub);padding:1px 7px;border-radius:4px}
 .acard-snip{font-size:13px;color:var(--ink-sub);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -357,14 +407,23 @@ a:hover{text-decoration:underline}
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:44px 24px;text-align:center;color:var(--ink-sub);
 }
-.empty-state h4{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.empty-state h4{margin:0 0 8px;font-family:var(--serif);font-size:17px;color:var(--ink)}
 .empty-state p{margin:0 0 16px;font-size:13.5px;color:var(--ink-muted)}
 mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2px}
+
+/* ---------- 骨架加载态 ---------- */
+.skeleton-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:13px;margin-top:18px}
+.skeleton-card{
+  height:146px;border-radius:var(--radius-md);border:1px solid var(--border);
+  background:linear-gradient(90deg,var(--surface) 25%,var(--surface-alt) 50%,var(--surface) 75%);
+  background-size:200% 100%;animation:shimmer 1.3s infinite linear;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
 /* ---------- 底部对比浮条 ---------- */
 .compare-tray{
   position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);
-  z-index:35;background:#1C201E;color:#F5F6F4;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+  z-index:35;background:#1A1F1C;color:#F6F4EF;border:1px solid rgba(255,255,255,.14);border-radius:999px;
   padding:8px 10px 8px 18px;display:flex;align-items:center;gap:12px;
   box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .22s ease;max-width:94vw;
 }
@@ -394,7 +453,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
   padding:14px 20px;border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;
 }
-.modal-head h3{margin:0;font-size:16px}
+.modal-head h3{margin:0;font-family:var(--serif);font-size:17px}
 .modal-body{overflow:auto;padding:18px 20px}
 .cmp-table{width:100%;border-collapse:collapse;font-size:13.5px}
 .cmp-table th,.cmp-table td{
@@ -423,7 +482,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:var(--surface);flex-shrink:0;
 }
-.drawer-nav{display:flex;align-items:center;gap:6px}
+.drawer-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .drawer-btn{
   border:1px solid var(--border);background:var(--surface);color:var(--ink-sub);
   border-radius:var(--radius-sm);padding:5px 11px;font-size:12.5px;cursor:pointer;
@@ -497,7 +556,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
 }
 
 .toast{
-  position:fixed;top:20px;right:24px;z-index:80;background:var(--ink);color:#fff;
+  position:fixed;top:20px;right:24px;z-index:80;background:var(--ink);color:var(--canvas);
   padding:9px 16px;border-radius:var(--radius-sm);font-size:13px;
   opacity:0;pointer-events:none;transition:opacity .2s;
 }
@@ -506,68 +565,87 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
 @media (max-width:960px){
   .rail{
     position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);
-    transition:transform .22s ease;box-shadow:0 12px 32px rgba(0,0,0,.18);
+    transition:transform .22s ease;box-shadow:0 12px 32px rgba(0,0,0,.22);
   }
   .rail.open{transform:translateX(0)}
   .mobile-menu-btn{display:inline-flex;align-items:center;gap:4px}
   .search-header{padding:12px 14px 10px}
+  .search-box input{padding:0 40px 0 36px;font-size:14px}
+  .search-kbd{display:none}
+  .search-clear{right:10px}
+  .quick-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .quick-bar::-webkit-scrollbar{display:none}
   .canvas-body{padding:16px 14px 96px}
+  .hero-intro{grid-template-columns:1fr;padding:18px 16px;gap:14px}
+  .hero-intro h2{font-size:20px}
+  .hero-stats{border-left:0;border-top:1px solid var(--border);padding-left:0;padding-top:14px;gap:18px}
   .pgrid,.alist{grid-template-columns:1fr}
+  .pcard-thumb{width:72px;height:72px;flex:0 0 72px}
   .drawer-scroll{padding:20px 16px 70px}
   .art-h1{font-size:21px}
   .header-act-btn span.lbl-txt{display:none}
+  .header-act-btn{padding:0 11px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="rail" id="rail">
+  <div class="rail-backdrop" id="railBackdrop" onclick="closeMobileRail()"></div>
+  <aside class="rail" id="rail" aria-label="好物分类导航">
     <div class="rail-head">
-      <div onclick="resetAll()">
+      <button class="brand-btn" type="button" onclick="resetAll()">
         <h1 class="brand-title">宵夜的呓语</h1>
         <div class="brand-meta" id="brandMeta">加载中…</div>
-      </div>
-      <button class="icon-btn" id="themeBtn" title="切换深色/浅色主题" aria-label="切换主题">◐</button>
+      </button>
+      <button class="icon-btn" type="button" id="themeBtn" title="切换深色/浅色主题" aria-label="切换主题">◐</button>
     </div>
-    <div class="rail-scroll" id="railNav"></div>
+    <nav class="rail-scroll" id="railNav"></nav>
   </aside>
 
   <div class="workspace">
     <header class="search-header">
       <div class="search-row">
-        <button class="mobile-menu-btn" id="menuBtn">☰ 分类</button>
+        <button class="mobile-menu-btn" type="button" id="menuBtn" aria-label="打开分类导航">☰ 分类</button>
         <div class="search-box">
-          <span class="search-icon">⌕</span>
-          <input id="qInput" type="search" placeholder="搜具体商品、品类或场景，如：枕头、床上用品、送家长、打工人…" autocomplete="off">
-          <button class="search-clear" id="qClear" title="清空搜索">✕</button>
-          <span class="search-kbd">/</span>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="qInput" type="search" placeholder="搜具体商品、品类或场景，如：枕头、床上用品、送家长、打工人…" autocomplete="off" aria-label="搜索好物或文章">
+          <button class="search-clear" type="button" id="qClear" title="清空搜索" aria-label="清空搜索">✕</button>
+          <span class="search-kbd" aria-hidden="true">/ · ⌘K</span>
         </div>
-        <button class="header-act-btn" id="wishlistBtn" onclick="openWishlist()">
-          <span>☆</span><span class="lbl-txt">心愿单</span><span class="badge-num" id="wishCnt">0</span>
+        <button class="header-act-btn" type="button" id="wishlistBtn" onclick="openWishlist()">
+          <span aria-hidden="true">☆</span><span class="lbl-txt">心愿单</span><span class="badge-num" id="wishCnt">0</span>
         </button>
       </div>
-      <div class="quick-bar" id="quickBar"></div>
+      <div class="quick-bar" id="quickBar" role="navigation" aria-label="热门搜索与场景直达"></div>
     </header>
 
     <main class="canvas-body" id="canvasBody">
-      <div class="empty-state"><h4>正在加载好物索引…</h4><p>首次加载轻量化目录，马上就绪</p></div>
+      <div class="empty-state">
+        <h4>正在加载好物索引…</h4>
+        <p>首次加载轻量化目录，马上就绪</p>
+      </div>
+      <div class="skeleton-grid" aria-hidden="true">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
     </main>
   </div>
 </div>
 
 <!-- 底部同屏对比浮条 -->
-<div class="compare-tray" id="compareTray">
+<div class="compare-tray" id="compareTray" role="region" aria-label="好物对比栏">
   <span class="tray-info" id="compareInfo">已选 0 件对比</span>
-  <button class="tray-btn" onclick="openCompareModal()">开始横评对比</button>
-  <button class="tray-clear" onclick="clearCompare()">清空</button>
+  <button class="tray-btn" type="button" onclick="openCompareModal()">开始横评对比</button>
+  <button class="tray-clear" type="button" onclick="clearCompare()">清空</button>
 </div>
 
 <!-- 横评对比弹窗 -->
-<div class="modal-bg" id="compareModalBg" onclick="if(event.target===this)closeCompareModal()">
+<div class="modal-bg" id="compareModalBg" role="dialog" aria-modal="true" aria-label="好物同屏横评对比" onclick="if(event.target===this)closeCompareModal()">
   <div class="modal">
     <div class="modal-head">
       <h3>好物同屏横评对比</h3>
-      <button class="drawer-close" onclick="closeCompareModal()">关闭</button>
+      <button class="drawer-close" type="button" onclick="closeCompareModal()">关闭</button>
     </div>
     <div class="modal-body" id="compareModalBody"></div>
   </div>
@@ -575,98 +653,28 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 2p
 
 <!-- 抽屉式原文阅读器 / 心愿单 -->
 <div class="drawer-backdrop" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="原文与心愿单抽屉">
   <div class="drawer-bar" id="drawerBar">
     <div class="drawer-nav" id="drawerNav">
-      <button class="drawer-btn" id="prevArt">上一篇</button>
-      <button class="drawer-btn" id="nextArt">下一篇</button>
+      <button class="drawer-btn" type="button" id="prevArt">上一篇</button>
+      <button class="drawer-btn" type="button" id="nextArt">下一篇</button>
       <span id="artPos" style="font-size:12px;color:var(--ink-muted);margin-left:4px"></span>
     </div>
-    <button class="drawer-close" id="closeDrawer">关闭 (Esc)</button>
+    <button class="drawer-close" type="button" id="closeDrawer">关闭 (Esc)</button>
   </div>
   <div class="drawer-scroll" id="drawerBody"></div>
 </aside>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/search-engine.js"></script>
 <script>
 const INLINE_KB = null;
-let KB = null, A = [], P = [], byId = {}, prodById = {};
+const { SCENE_HINTS, buildSearchIndex, parseQuery, runSearch: execSearch } = window.XiaoyeSearch;
+
+let KB = null, A = [], P = [], byId = {}, prodById = {}, searchIndex = null;
+let lastSearchMs = null;
 const articleCache = new Map();
-
-/* ---------- 语义扩展与意图映射字典 ---------- */
-const CATEGORY_ALIASES = {
-  "床品家纺": ["床上用品","床品","家纺","寝具","床品家纺","床上四件套"],
-  "服饰鞋包": ["服饰","服装","衣服","穿搭","鞋包","服饰鞋包","配饰","首饰","珠宝"],
-  "食品饮料": ["食品","饮料","吃的","美食","零食","水果","酒水","饮品","食品饮料"],
-  "护肤彩妆": ["护肤","护肤品","彩妆","化妆品","美妆","护肤彩妆"],
-  "洗护个护": ["洗护","个护","个人护理","洗护个护","日化"],
-  "家居日用": ["家居","日用","日用品","清洁","家居清洁","收纳","家居日用"],
-  "厨房厨具": ["厨房","厨具","厨房用品","餐具","厨房厨具"],
-  "健康保健": ["健康","保健","保健品","养生","滋补","营养品","健康保健"],
-  "数码家电": ["数码","电子","电子产品","家电","小家电","数码配件","数码家电"],
-  "出行装备": ["出行","出行装备","旅行装备","露营装备","出差装备"],
-  "母婴宠物": ["母婴","母婴用品","宠物","宠物用品","母婴宠物"],
-  "礼物文创": ["文创","礼物文创","伴手礼"]
-};
-
-const SCENE_ALIASES = {
-  "送长辈/家长": ["送家长","家长","送父母","父母","送爸妈","爸妈","送长辈","长辈","送老人","老人","老年人","中老年","送妈妈","妈妈","母亲节","送爸爸","爸爸","父亲节","婆婆","公公","外婆","爷爷","奶奶","孝敬"],
-  "送闺蜜/朋友": ["送闺蜜","闺蜜","送朋友","朋友","姐妹","同事","女生礼物","伴娘","好友","生日礼物"],
-  "送伴侣/男生": ["送男友","男友","男朋友","送老公","老公","送男生","男生礼物","男士礼物","送女友","女友","老婆","伴侣","情人节","七夕","520","结婚礼物"],
-  "送礼/节日/乔迁": ["送礼","礼物","礼盒","伴手礼","乔迁","搬家","新居","生日","圣诞","新年","过年","年货","中秋","端午","送人"],
-  "打工人/办公": ["打工人","上班","办公","工位","办公室","通勤","午睡","午休","加班","久坐","职场","提神"],
-  "睡眠/护颈": ["睡眠","助眠","失眠","深睡","护颈","颈椎","落枕","熬夜"],
-  "出行/旅游/露营": ["出行","出差","旅行","旅游","度假","露营","酒店","飞机","高铁","便携"],
-  "居家/提升幸福感": ["居家","租房","独居","幸福感","宅家","卧室","浴室"],
-  "送小孩/宝妈": ["送娃","送小孩","小孩","宝宝","小朋友","儿童","熊孩子","六一","儿童节","宝妈","孕妇"],
-  "百元性价比": ["百元","100元","百元礼物","平价","便宜","性价比","几十块","划算","50-200","100块"]
-};
-
-const SCENE_HINTS = {
-  "送长辈/家长": "父母、爸妈、长辈、母亲节/过年",
-  "送闺蜜/朋友": "女生礼物、同事、生日伴手礼",
-  "送伴侣/男生": "男友、老公、情人节/七夕/结婚",
-  "送礼/节日/乔迁": "走心礼盒、乔迁新居、节日体面送",
-  "打工人/办公": "工位搭子、通勤、午睡、久坐缓解",
-  "睡眠/护颈": "护颈枕、午睡枕、助眠、提升睡眠",
-  "出行/旅游/露营": "出差收纳、一次性隔脏、露营装备",
-  "居家/提升幸福感": "租房改造、卧室浴室、生活质感",
-  "送小孩/宝妈": "送娃灵感、儿童节、亲子实用好物",
-  "百元性价比": "几十到两百元高质价比闭眼入"
-};
-
-const TERM_SYNONYMS = [
-  {
-    triggers: ["枕头","枕","护颈枕","午睡枕","趴趴枕","u型枕","乳胶枕","记忆枕","睡眠枕","枕芯"],
-    expand: ["枕头","午睡枕","护颈枕","U型枕","U 型枕","趴趴枕","睡眠枕","乳胶枕","记忆枕","枕芯","枕套","颈枕"],
-    excludeName: ["榴莲","神枕丹"]
-  },
-  {
-    triggers: ["被子","夏凉被","空调被","羽绒被","蚕丝被","四件套","床单","床笠","凉席"],
-    expand: ["被子","夏凉被","空调被","羽绒被","蚕丝被","四件套","三件套","床单","床笠","被套","凉席","盖毯","毛毯"]
-  },
-  {
-    triggers: ["防晒","防晒霜","防晒衣"],
-    expand: ["防晒","防晒霜","防晒乳","防晒衣","防晒服","防晒帽","遮阳伞","墨镜"]
-  },
-  {
-    triggers: ["水杯","杯子","保温杯"],
-    expand: ["水杯","保温杯","玻璃杯","马克杯","咖啡杯","随行杯","吸管杯","茶杯"]
-  },
-  {
-    triggers: ["锅","炒锅","煎锅"],
-    expand: ["炒锅","煎锅","不粘锅","雪平锅","大肚锅","砂锅","炖锅","汤锅","奶锅","蒸锅","锅具"]
-  },
-  {
-    triggers: ["睡衣","家居服"],
-    expand: ["睡衣","家居服","浴袍","睡裙"]
-  },
-  {
-    triggers: ["首饰","饰品","项链","耳环","戒指","珍珠"],
-    expand: ["首饰","饰品","项链","耳环","耳圈","耳钉","戒指","手链","手镯","珍珠","胸针"]
-  }
-];
 
 const QUICK_QUERIES = [
   {label:"枕头", q:"枕头"},
@@ -681,7 +689,7 @@ const QUICK_QUERIES = [
 
 /* ---------- 状态管理 ---------- */
 const state = {
-  view: 'home',       // 'home' | 'results' | 'repurchased' | 'all_products' | 'all_articles'
+  view: 'home',
   q: '',
   cat: '',
   scene: '',
@@ -805,247 +813,12 @@ function formatPrice(p) {
   const multi = new Set(nums).size > 1;
   return `¥${p.min_price}${multi ? '起' : ''}`;
 }
-function matchPriceRange(p, range) {
-  if (!range) return true;
-  if (p.min_price == null) return false;
-  if (range === '0-50') return p.min_price <= 50;
-  if (range === '50-150') return p.min_price > 50 && p.min_price <= 150;
-  if (range === '150-300') return p.min_price > 150 && p.min_price <= 300;
-  if (range === '300+') return p.min_price > 300;
-  return true;
-}
 
-/* ---------- 智能查询解析 ---------- */
-function parseQuery(rawQ) {
-  const q = (rawQ || '').trim();
-  if (!q) return { raw: '', tokens: [], matchedCats: [], matchedScenes: [], expandedTerms: [], excludeNames: [], hlTerms: [] };
-
-  const tokens = q.split(/[\s,，、/+]+/).filter(Boolean);
-  const matchedCats = new Set();
-  const matchedScenes = new Set();
-  const expandedTerms = new Set();
-  const excludeNames = new Set();
-  const hlTerms = new Set(tokens);
-
-  const checkToken = (tok) => {
-    const low = tok.toLowerCase();
-    for (const [cat, aliases] of Object.entries(CATEGORY_ALIASES)) {
-      if (cat === tok || aliases.some(al => al.toLowerCase() === low || (low.length >= 2 && al.toLowerCase().includes(low) && low.length >= al.length - 1))) {
-        matchedCats.add(cat);
-        aliases.forEach(al => expandedTerms.add(al));
-      }
-    }
-    for (const [sc, aliases] of Object.entries(SCENE_ALIASES)) {
-      if (sc.includes(tok) || aliases.some(al => al.toLowerCase() === low || (low.length >= 2 && (low.includes(al.toLowerCase()) || al.toLowerCase().includes(low))))) {
-        matchedScenes.add(sc);
-        aliases.forEach(al => { expandedTerms.add(al); hlTerms.add(al); });
-      }
-    }
-    for (const grp of TERM_SYNONYMS) {
-      if (grp.triggers.some(tr => tr.toLowerCase() === low || low.includes(tr.toLowerCase()))) {
-        grp.expand.forEach(e => { expandedTerms.add(e); hlTerms.add(e); });
-        if (grp.excludeName) grp.excludeName.forEach(ex => excludeNames.add(ex));
-      }
-    }
-  };
-
-  checkToken(q);
-  tokens.forEach(checkToken);
-
-  return {
-    raw: q, tokens,
-    matchedCats: [...matchedCats],
-    matchedScenes: [...matchedScenes],
-    expandedTerms: [...expandedTerms],
-    excludeNames: [...excludeNames],
-    hlTerms: [...hlTerms]
-  };
-}
-
-/* ---------- 检索与「精准 / 提及」分层 ---------- */
 function runSearch() {
-  const parsed = parseQuery(state.q);
-  const hasQuery = parsed.raw.length > 0;
-  const isSpecificItemQuery = hasQuery && parsed.matchedCats.length === 0 && parsed.matchedScenes.length === 0;
-
-  const primaryHits = [];
-  const secondaryHits = [];
-
-  for (const p of P) {
-    if (state.cat && !(p.tags || []).includes(state.cat)) continue;
-    if (state.scene && !(p.scenes || []).includes(state.scene)) continue;
-    if (state.album && p.album !== state.album) continue;
-    if (state.onlyRep && (p.rec_count || 1) < 2) continue;
-    if (!matchPriceRange(p, state.priceRange)) continue;
-
-    if (!hasQuery) {
-      primaryHits.push({ item: p, score: (p.rec_count || 1) * 10 });
-      continue;
-    }
-
-    const nameLow = (p.name || '').toLowerCase();
-    if (parsed.excludeNames.some(ex => nameLow.includes(ex.toLowerCase()))) continue;
-
-    const descLow = (p.desc || '').toLowerCase();
-    const subLow = (p.sub_type || '').toLowerCase();
-    const artLow = (p.article_title || '').toLowerCase();
-    const tags = p.tags || [];
-    const scenes = p.scenes || [];
-
-    let allTokensOk = true;
-    let score = 0;
-    let strongMatch = false;
-
-    for (const tok of parsed.tokens) {
-      const tLow = tok.toLowerCase();
-      let tokScore = 0;
-
-      if (nameLow.includes(tLow)) { tokScore += 120; strongMatch = true; }
-      if (subLow.includes(tLow)) { tokScore += 80; strongMatch = true; }
-      if (artLow.includes(tLow)) tokScore += 36;
-      if (descLow.includes(tLow)) tokScore += 22;
-
-      for (const mc of parsed.matchedCats) {
-        if (tags.includes(mc)) {
-          const als = CATEGORY_ALIASES[mc] || [];
-          if (mc.includes(tok) || als.some(a => a.toLowerCase() === tLow || a.toLowerCase().includes(tLow))) {
-            tokScore += 70; strongMatch = true;
-          }
-        }
-      }
-      for (const ms of parsed.matchedScenes) {
-        if (scenes.includes(ms)) {
-          const als = SCENE_ALIASES[ms] || [];
-          if (ms.includes(tok) || als.some(a => tLow.includes(a.toLowerCase()) || a.toLowerCase().includes(tLow))) {
-            tokScore += 55; strongMatch = true;
-            if (als.some(a => artLow.includes(a.toLowerCase()))) tokScore += 45;
-            else if (als.some(a => descLow.includes(a.toLowerCase()))) tokScore += 20;
-          }
-        }
-      }
-      for (const grp of TERM_SYNONYMS) {
-        if (grp.triggers.some(tr => tr.toLowerCase() === tLow || tLow.includes(tr.toLowerCase()))) {
-          if (grp.expand.some(ex => nameLow.includes(ex.toLowerCase()))) {
-            tokScore += 95; strongMatch = true;
-          } else if (grp.expand.some(ex => descLow.includes(ex.toLowerCase()))) {
-            tokScore += 18;
-          }
-        }
-      }
-
-      if (tokScore === 0) { allTokensOk = false; break; }
-      score += tokScore;
-    }
-
-    if (!allTokensOk) continue;
-
-    // 回购次数给予适度加权（同等相关度下，多次推荐优先展示）
-    score += Math.min((p.rec_count || 1) - 1, 4) * 14;
-    if (parsed.raw.length >= 2 && nameLow.includes(parsed.raw.toLowerCase())) score += 45;
-
-    if (isSpecificItemQuery && !strongMatch) {
-      secondaryHits.push({ item: p, score });
-    } else {
-      primaryHits.push({ item: p, score });
-    }
-  }
-
-  const sortFn = (a, b) => {
-    const mode = (!hasQuery && state.sort === 'relevance') ? (state.onlyRep ? 'rep' : 'newest') : state.sort;
-    if (mode === 'rep') {
-      if ((b.item.rec_count || 1) !== (a.item.rec_count || 1)) return (b.item.rec_count || 1) - (a.item.rec_count || 1);
-      return (b.item.ts || 0) - (a.item.ts || 0);
-    }
-    if (mode === 'relevance' && b.score !== a.score) return b.score - a.score;
-    if (mode === 'price_asc') {
-      const pa = a.item.min_price ?? 1e9, pb = b.item.min_price ?? 1e9;
-      if (pa !== pb) return pa - pb;
-    }
-    if (mode === 'price_desc') {
-      const pa = a.item.min_price ?? -1, pb = b.item.min_price ?? -1;
-      if (pa !== pb) return pb - pa;
-    }
-    return (b.item.ts || 0) - (a.item.ts || 0);
-  };
-
-  primaryHits.sort(sortFn);
-  secondaryHits.sort(sortFn);
-
-  // 如果精准命中为 0，则自动把正文提及升级为主结果避免空屏
-  let finalPrimary = primaryHits.map(x => x.item);
-  let finalSecondary = secondaryHits.map(x => x.item);
-  if (finalPrimary.length === 0 && finalSecondary.length > 0) {
-    finalPrimary = finalSecondary;
-    finalSecondary = [];
-  }
-
-  // 计算二级细分胶囊统计（基于精准命中的全部候选，不受当前 subType 筛选限制）
-  const subCounts = {};
-  finalPrimary.forEach(p => {
-    if (p.sub_type) subCounts[p.sub_type] = (subCounts[p.sub_type] || 0) + 1;
-  });
-  const subFacets = Object.entries(subCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-
-  if (state.subType) {
-    finalPrimary = finalPrimary.filter(p => p.sub_type === state.subType);
-  }
-
-  // 2. 检索文章
-  const artHits = [];
-  for (const a of A) {
-    if (state.cat && !(a.tags || []).includes(state.cat)) continue;
-    if (state.scene && !(a.scenes || []).includes(state.scene)) continue;
-    if (state.album && a.album !== state.album) continue;
-
-    if (!hasQuery) {
-      artHits.push({ item: a, score: 1 });
-      continue;
-    }
-
-    const titleLow = (a.title || '').toLowerCase();
-    const searchBlob = ((a.excerpt || a.text || '') + ' ' + (a.item_names || '')).toLowerCase();
-    let allTokensOk = true;
-    let score = 0;
-
-    for (const tok of parsed.tokens) {
-      const tLow = tok.toLowerCase();
-      let tokScore = 0;
-      if (titleLow.includes(tLow)) tokScore += 100;
-      if (searchBlob.includes(tLow)) tokScore += 32;
-      for (const mc of parsed.matchedCats) {
-        if ((a.tags || []).includes(mc)) tokScore += 50;
-      }
-      for (const ms of parsed.matchedScenes) {
-        if ((a.scenes || []).includes(ms)) {
-          tokScore += 55;
-          const als = SCENE_ALIASES[ms] || [];
-          if (als.some(al => titleLow.includes(al.toLowerCase()))) tokScore += 95;
-        }
-      }
-      for (const ex of parsed.expandedTerms) {
-        const exLow = ex.toLowerCase();
-        if (titleLow.includes(exLow)) { tokScore += 60; break; }
-        if (searchBlob.includes(exLow)) { tokScore += 18; break; }
-      }
-      if (tokScore === 0) { allTokensOk = false; break; }
-      score += tokScore;
-    }
-    if (!allTokensOk) continue;
-    artHits.push({ item: a, score });
-  }
-
-  artHits.sort((a, b) => {
-    if (hasQuery && state.sort === 'relevance' && b.score !== a.score) return b.score - a.score;
-    return (b.item.ts || 0) - (a.item.ts || 0);
-  });
-
-  return {
-    parsed,
-    products: finalPrimary,
-    secondaryProducts: finalSecondary,
-    subFacets,
-    articles: artHits.map(x => x.item)
-  };
+  const t0 = performance.now();
+  const res = execSearch(searchIndex, state);
+  lastSearchMs = performance.now() - t0;
+  return res;
 }
 
 /* ---------- 渲染导航栏 ---------- */
@@ -1059,29 +832,29 @@ function renderRail() {
   document.getElementById('railNav').innerHTML = `
     <div class="nav-group">
       <div class="nav-label">总览与榜单</div>
-      <button class="nav-item ${isHome?'on':''}" onclick="goHome()"><span>首页发现</span></button>
-      <button class="nav-item ${isRep?'on':''}" onclick="goRepurchased()"><span>博主反复回购榜</span><span class="cnt">${repurchasedCount}</span></button>
-      <button class="nav-item ${isAllP?'on':''}" onclick="goAllProducts()"><span>全部好物（去重）</span><span class="cnt">${P.length}</span></button>
-      <button class="nav-item ${isAllA?'on':''}" onclick="goAllArticles()"><span>全部文章</span><span class="cnt">${A.length}</span></button>
+      <button type="button" class="nav-item ${isHome?'on':''}" onclick="goHome()"><span>首页发现</span></button>
+      <button type="button" class="nav-item ${isRep?'on':''}" onclick="goRepurchased()"><span>博主反复回购榜</span><span class="cnt">${repurchasedCount}</span></button>
+      <button type="button" class="nav-item ${isAllP?'on':''}" onclick="goAllProducts()"><span>全部好物（去重）</span><span class="cnt">${P.length}</span></button>
+      <button type="button" class="nav-item ${isAllA?'on':''}" onclick="goAllArticles()"><span>全部文章</span><span class="cnt">${A.length}</span></button>
     </div>
     <div class="nav-group">
       <div class="nav-label">按场景找</div>
       ${scenesSorted.map(s => `
-        <button class="nav-item ${state.scene===s?'on':''}" onclick="selectScene('${esc(s)}')">
+        <button type="button" class="nav-item ${state.scene===s?'on':''}" onclick="selectScene('${esc(s)}')">
           <span>${esc(s)}</span><span class="cnt">${sceneCounts[s]}</span>
         </button>`).join('')}
     </div>
     <div class="nav-group">
       <div class="nav-label">按品类找</div>
       ${catsSorted.map(c => `
-        <button class="nav-item ${state.cat===c?'on':''}" onclick="selectCat('${esc(c)}')">
+        <button type="button" class="nav-item ${state.cat===c?'on':''}" onclick="selectCat('${esc(c)}')">
           <span>${esc(c)}</span><span class="cnt">${catCounts[c]}</span>
         </button>`).join('')}
     </div>
     <div class="nav-group">
       <div class="nav-label">按专栏找</div>
       ${albumsSorted.map(al => `
-        <button class="nav-item ${state.album===al?'on':''}" onclick="selectAlbum('${esc(al)}')">
+        <button type="button" class="nav-item ${state.album===al?'on':''}" onclick="selectAlbum('${esc(al)}')">
           <span>${esc(al)}</span><span class="cnt">${albumCounts[al]}</span>
         </button>`).join('')}
     </div>`;
@@ -1089,8 +862,8 @@ function renderRail() {
 
 function renderQuickBar() {
   document.getElementById('quickBar').innerHTML =
-    `<span class="quick-label">试试搜：</span>` +
-    QUICK_QUERIES.map(x => `<button class="qpill ${state.q===x.q?'on':''}" onclick="quickSearch('${esc(x.q)}')">${esc(x.label)}</button>`).join('');
+    `<span class="quick-label">热门直达：</span>` +
+    QUICK_QUERIES.map(x => `<button type="button" class="qpill ${state.q===x.q?'on':''}" onclick="quickSearch('${esc(x.q)}')">${esc(x.label)}</button>`).join('');
 }
 
 /* ---------- 买手速选指南（帮用户 3 秒决策） ---------- */
@@ -1099,7 +872,6 @@ function renderQuickPicks(products) {
   const picks = [];
   const used = new Set();
 
-  // 1. 高频回购 / 排序第一闭眼入
   const topRep = [...products].sort((a, b) => (b.rec_count || 1) - (a.rec_count || 1))[0];
   if (topRep && (topRep.rec_count || 1) >= 2) {
     picks.push({ role: `高频回购 · 推过 ${topRep.rec_count} 次`, p: topRep });
@@ -1109,7 +881,6 @@ function renderQuickPicks(products) {
     used.add(products[0].id);
   }
 
-  // 2. 百元高性价比
   const priced = products.filter(p => !used.has(p.id) && p.min_price != null && p.min_price <= 120)
     .sort((a, b) => a.min_price - b.min_price);
   if (priced.length) {
@@ -1117,7 +888,6 @@ function renderQuickPicks(products) {
     used.add(priced[0].id);
   }
 
-  // 3. 近期最新推荐
   const newest = products.filter(p => !used.has(p.id)).sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
   if (newest) {
     picks.push({ role: `最新推荐 · ${newest.date}`, p: newest });
@@ -1132,7 +902,7 @@ function renderQuickPicks(products) {
       </div>
       <div class="qp-grid">
         ${picks.map(x => `
-          <button class="qp-item" onclick="openProduct(${x.p.id})">
+          <button type="button" class="qp-item" onclick="openProduct(${x.p.id})">
             <div class="qp-role">${esc(x.role)}</div>
             <div class="qp-name">${esc(x.p.name)}</div>
             <div class="qp-meta">${esc(x.p.sub_type || (x.p.tags||[])[0] || '')} · ${esc(x.p.who_for || '')}</div>
@@ -1155,7 +925,7 @@ function renderProductCard(p, hlTerms) {
   return `
     <article class="pcard ${inCmp?'in-compare':''}" onclick="openProduct(${p.id})">
       <div class="pcard-main">
-        ${p.img ? `<img class="pcard-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">` : ''}
+        ${p.img ? `<img class="pcard-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
         <div class="pcard-head-col">
           <div class="pcard-top">
             <div class="pcard-name">${highlightTerms(p.name, hlTerms)}</div>
@@ -1172,8 +942,8 @@ function renderProductCard(p, hlTerms) {
       <div class="pcard-foot">
         <span class="pcard-art">${esc(p.date)} · ${esc(p.article_title)}</span>
         <div class="card-actions" onclick="event.stopPropagation()">
-          <button class="mini-btn ${inCmp?'on':''}" onclick="toggleCompare(${p.id})">${inCmp?'已选对比':'+ 对比'}</button>
-          <button class="mini-btn ${inWish?'fav-on':''}" onclick="toggleWishlist(${p.id})" title="加入心愿单">${inWish?'★':'☆'}</button>
+          <button type="button" class="mini-btn ${inCmp?'on':''}" onclick="toggleCompare(${p.id})">${inCmp?'已选对比':'+ 对比'}</button>
+          <button type="button" class="mini-btn ${inWish?'fav-on':''}" onclick="toggleWishlist(${p.id})" title="加入心愿单" aria-label="收藏到心愿单">${inWish?'★':'☆'}</button>
         </div>
       </div>
     </article>`;
@@ -1216,7 +986,6 @@ function renderMain() {
 
   let html = '';
 
-  // 1. 智能意图条
   const intentParts = [];
   if (res.parsed.matchedCats.length) intentParts.push(`品类：<strong>${res.parsed.matchedCats.map(esc).join('、')}</strong>`);
   if (res.parsed.matchedScenes.length) intentParts.push(`场景：<strong>${res.parsed.matchedScenes.map(esc).join('、')}</strong>`);
@@ -1229,24 +998,26 @@ function renderMain() {
       </div>`;
   }
 
-  // 2. 工具栏
   const activeFilters = [];
-  if (state.onlyRep) activeFilters.push(`<span class="active-filter">反复回购榜 <button onclick="clearRep()">✕</button></span>`);
-  if (state.cat) activeFilters.push(`<span class="active-filter">品类：${esc(state.cat)} <button onclick="clearCat()">✕</button></span>`);
-  if (state.scene) activeFilters.push(`<span class="active-filter">场景：${esc(state.scene)} <button onclick="clearScene()">✕</button></span>`);
-  if (state.album) activeFilters.push(`<span class="active-filter">专栏：${esc(state.album)} <button onclick="clearAlbum()">✕</button></span>`);
+  if (state.onlyRep) activeFilters.push(`<span class="active-filter">反复回购榜 <button type="button" onclick="clearRep()">✕</button></span>`);
+  if (state.cat) activeFilters.push(`<span class="active-filter">品类：${esc(state.cat)} <button type="button" onclick="clearCat()">✕</button></span>`);
+  if (state.scene) activeFilters.push(`<span class="active-filter">场景：${esc(state.scene)} <button type="button" onclick="clearScene()">✕</button></span>`);
+  if (state.album) activeFilters.push(`<span class="active-filter">专栏：${esc(state.album)} <button type="button" onclick="clearAlbum()">✕</button></span>`);
+
+  const latencyHtml = lastSearchMs != null ? `<span class="latency-tag">${lastSearchMs < 1 ? '<1' : lastSearchMs.toFixed(1)} ms</span>` : '';
 
   html += `
     <div class="toolbar">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
-        <div class="seg-tabs">
-          <button class="${activeTab==='all'?'on':''}" onclick="setResultTab('all')">全部 (${res.products.length + res.articles.length})</button>
-          <button class="${activeTab==='products'?'on':''}" onclick="setResultTab('products')">好物推荐 (${res.products.length})</button>
-          <button class="${activeTab==='articles'?'on':''}" onclick="setResultTab('articles')">相关文章 (${res.articles.length})</button>
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="${activeTab==='all'?'on':''}" onclick="setResultTab('all')">全部 (${res.products.length + res.articles.length})</button>
+          <button type="button" class="${activeTab==='products'?'on':''}" onclick="setResultTab('products')">好物推荐 (${res.products.length})</button>
+          <button type="button" class="${activeTab==='articles'?'on':''}" onclick="setResultTab('articles')">相关文章 (${res.articles.length})</button>
         </div>
         ${activeFilters.join('')}
       </div>
       <div class="controls-right">
+        ${latencyHtml}
         <select class="ctrl-select" onchange="setPriceRange(this.value)" aria-label="价格区间">
           <option value="" ${state.priceRange===''?'selected':''}>全部价格</option>
           <option value="0-50" ${state.priceRange==='0-50'?'selected':''}>50元以内</option>
@@ -1261,40 +1032,36 @@ function renderMain() {
           <option value="price_asc" ${state.sort==='price_asc'?'selected':''}>价格从低到高</option>
           <option value="price_desc" ${state.sort==='price_desc'?'selected':''}>价格从高到低</option>
         </select>
-        <button class="ctrl-btn" onclick="copyShareLink()">分享链接</button>
+        <button type="button" class="ctrl-btn" onclick="copyShareLink()">分享链接</button>
       </div>
     </div>`;
 
-  // 3. 二级细分意图胶囊（仅当存在 >= 2 种细分类型时出现）
   if ((activeTab === 'all' || activeTab === 'products') && res.subFacets.length >= 2) {
     html += `
       <div class="subfacet-bar">
         <span class="subfacet-label">按具体用途细分：</span>
-        <button class="subpill ${state.subType===''?'on':''}" onclick="setSubType('')">全部</button>
+        <button type="button" class="subpill ${state.subType===''?'on':''}" onclick="setSubType('')">全部</button>
         ${res.subFacets.map(([st, cnt]) => `
-          <button class="subpill ${state.subType===st?'on':''}" onclick="setSubType('${esc(st)}')">${esc(st)} (${cnt})</button>
+          <button type="button" class="subpill ${state.subType===st?'on':''}" onclick="setSubType('${esc(st)}')">${esc(st)} (${cnt})</button>
         `).join('')}
       </div>`;
   }
 
-  // 4. 空结果
   if (!res.products.length && !res.articles.length) {
     html += `
       <div class="empty-state">
         <h4>没有找到匹配的好物或文章</h4>
         <p>试试更简短的关键词（如“枕头”“被子”“送家长”），或清除当前筛选条件。</p>
-        <button class="load-more-btn" onclick="resetAll()">返回首页</button>
+        <button type="button" class="load-more-btn" onclick="resetAll()">返回首页</button>
       </div>`;
     body.innerHTML = html;
     return;
   }
 
-  // 5. 买手速选指南
   if ((activeTab === 'all' || activeTab === 'products') && hasFilter && res.products.length >= 3) {
     html += renderQuickPicks(res.products);
   }
 
-  // 6. 精准好物网格
   if ((activeTab === 'all' || activeTab === 'products') && res.products.length) {
     const limit = activeTab === 'all' ? Math.min(state.pLimit, 18) : state.pLimit;
     const shown = res.products.slice(0, limit);
@@ -1302,19 +1069,18 @@ function renderMain() {
     html += `
       <div class="section-head" style="margin-top:4px">
         <h3>${secTitle}<span class="sub">共 ${res.products.length} 款（可勾选“+ 对比”同屏横评）</span></h3>
-        ${activeTab === 'all' && res.products.length > limit ? `<button class="link-btn" onclick="setResultTab('products')">查看全部 ${res.products.length} 款</button>` : ''}
+        ${activeTab === 'all' && res.products.length > limit ? `<button type="button" class="link-btn" onclick="setResultTab('products')">查看全部 ${res.products.length} 款</button>` : ''}
       </div>
       <div class="pgrid">${shown.map(p => renderProductCard(p, hlTerms)).join('')}</div>`;
     if (activeTab === 'products' && res.products.length > limit) {
-      html += `<div class="load-more-wrap"><button class="load-more-btn" onclick="moreProducts()">加载更多（剩余 ${res.products.length - limit} 款）</button></div>`;
+      html += `<div class="load-more-wrap"><button type="button" class="load-more-btn" onclick="moreProducts()">加载更多（剩余 ${res.products.length - limit} 款）</button></div>`;
     }
   }
 
-  // 7. 折叠的「正文顺带提及 / 相关延伸」区（彻底解决 20+ 结果看累的问题）
   if ((activeTab === 'all' || activeTab === 'products') && res.secondaryProducts.length) {
     html += `
       <div class="secondary-box">
-        <button class="secondary-toggle" onclick="toggleSecondary()">
+        <button type="button" class="secondary-toggle" onclick="toggleSecondary()">
           <span>正文顺带提及 / 相关延伸（${res.secondaryProducts.length} 款，已默认折叠减少干扰）</span>
           <span>${state.showSecondary ? '收起 ▲' : '展开查看 ▼'}</span>
         </button>
@@ -1322,18 +1088,17 @@ function renderMain() {
       </div>`;
   }
 
-  // 8. 相关文章区
   if ((activeTab === 'all' || activeTab === 'articles') && res.articles.length) {
     const limit = activeTab === 'all' ? Math.min(state.aLimit, 8) : state.aLimit;
     const shown = res.articles.slice(0, limit);
     html += `
       <div class="section-head">
         <h3>相关文章<span class="sub">共 ${res.articles.length} 篇</span></h3>
-        ${activeTab === 'all' && res.articles.length > limit ? `<button class="link-btn" onclick="setResultTab('articles')">查看全部 ${res.articles.length} 篇</button>` : ''}
+        ${activeTab === 'all' && res.articles.length > limit ? `<button type="button" class="link-btn" onclick="setResultTab('articles')">查看全部 ${res.articles.length} 篇</button>` : ''}
       </div>
       <div class="alist">${shown.map(a => renderArticleCard(a, hlTerms)).join('')}</div>`;
     if (activeTab === 'articles' && res.articles.length > limit) {
-      html += `<div class="load-more-wrap"><button class="load-more-btn" onclick="moreArticles()">加载更多（剩余 ${res.articles.length - limit} 篇）</button></div>`;
+      html += `<div class="load-more-wrap"><button type="button" class="load-more-btn" onclick="moreArticles()">加载更多（剩余 ${res.articles.length - limit} 篇）</button></div>`;
     }
   }
 
@@ -1347,7 +1112,7 @@ function renderHome(body) {
     <section class="hero-intro">
       <div>
         <h2>买手好物检索台：找得到，更选得出</h2>
-        <p>同名商品已自动聚合统计回购次数；搜单品自动区分「精准命中」与「顺带提及」，支持按用途细分、勾选 2–4 件同屏横评与心愿单收藏。</p>
+        <p>收录 ${A.length} 篇深度评测、${KB.raw_product_count || P.length} 次好物推荐，同名商品自动聚合回购次数；搜单品自动区分精准命中与顺带提及，支持按用途细分、2–4 件同屏横评与心愿单导出。</p>
       </div>
       <div class="hero-stats">
         <div class="stat-box"><div class="num">${P.length}</div><div class="lbl">去重好物</div></div>
@@ -1358,19 +1123,18 @@ function renderHome(body) {
 
     <div class="section-head">
       <h3>博主反复回购榜<span class="sub">被多次提及的闭眼入单品</span></h3>
-      <button class="link-btn" onclick="goRepurchased()">查看全部 ${repurchasedCount} 款</button>
+      <button type="button" class="link-btn" onclick="goRepurchased()">查看全部 ${repurchasedCount} 款</button>
     </div>
     <div class="pgrid">
       ${topRepurchased.map(p => renderProductCard(p, [])).join('')}
     </div>
 
     <div class="section-head">
-      <h3>按生活与送礼场景速查</h3>
-      <span class="sub">一键调出对应场景下的商品与合集文章</span>
+      <h3>按生活与送礼场景速查<span class="sub">一键调出对应场景下的商品与合集文章</span></h3>
     </div>
     <div class="scene-grid">
       ${scenesSorted.map(s => `
-        <button class="scene-card" onclick="selectScene('${esc(s)}')">
+        <button type="button" class="scene-card" onclick="selectScene('${esc(s)}')">
           <div class="stitle">${esc(s)}</div>
           <div class="sdesc">${esc(SCENE_HINTS[s] || '')}</div>
           <div class="smeta">${sceneCounts[s]} 款好物 · ${sceneArtCounts[s]} 篇文章</div>
@@ -1378,12 +1142,11 @@ function renderHome(body) {
     </div>
 
     <div class="section-head">
-      <h3>按商品品类浏览</h3>
-      <span class="sub">12 大清晰品类</span>
+      <h3>按商品品类浏览<span class="sub">${catsSorted.length} 大清晰品类</span></h3>
     </div>
     <div class="cat-grid">
       ${catsSorted.map(c => `
-        <button class="cat-card" onclick="selectCat('${esc(c)}')">
+        <button type="button" class="cat-card" onclick="selectCat('${esc(c)}')">
           <span class="cname">${esc(c)}</span>
           <span class="ccnt">${catCounts[c]}</span>
         </button>`).join('')}
@@ -1391,7 +1154,7 @@ function renderHome(body) {
 
     <div class="section-head">
       <h3>最新专栏文章</h3>
-      <button class="link-btn" onclick="goAllArticles()">浏览全部文章</button>
+      <button type="button" class="link-btn" onclick="goAllArticles()">浏览全部文章</button>
     </div>
     <div class="alist">
       ${latestArticles.map(a => renderArticleCard(a, [])).join('')}
@@ -1440,7 +1203,7 @@ function openCompareModal() {
     ['核心卖点', p => (p.highlights || []).length ? p.highlights.map(h => `<span class="tag-hl" style="display:inline-block;margin:2px 4px 2px 0">${esc(h)}</span>`).join('') : '—'],
     ['买手一句话', p => esc(p.quote || '—')],
     ['最近推荐', p => `${esc(p.date)}<br><span style="font-size:12px;color:var(--ink-muted)">${esc(p.article_title)}</span>`],
-    ['操作', p => `<button class="drawer-btn" onclick="closeCompareModal();openProduct(${p.id})">看原文评测</button>`]
+    ['操作', p => `<button type="button" class="drawer-btn" onclick="closeCompareModal();openProduct(${p.id})">看原文评测</button>`]
   ];
   document.getElementById('compareModalBody').innerHTML = `
     <table class="cmp-table">
@@ -1470,7 +1233,7 @@ function openWishlist() {
   const items = state.wishlistIds.map(id => prodById[id]).filter(Boolean);
   document.getElementById('drawerNav').innerHTML = `
     <strong style="font-size:14.5px">我的心愿单（${items.length} 件）</strong>
-    ${items.length ? `<button class="drawer-btn" onclick="copyWishlistMd()">一键复制清单</button>` : ''}`;
+    ${items.length ? `<button type="button" class="drawer-btn" onclick="copyWishlistMd()">一键复制清单</button>` : ''}`;
   if (!items.length) {
     document.getElementById('drawerBody').innerHTML = `
       <div class="empty-state">
@@ -1542,7 +1305,7 @@ function formatArticleBody(text, hlTerms, focusItemNo, items = []) {
     const titleLine = curItemLines[0] || '';
     const m = titleLine.match(/^\s*(\d{1,2})\s*[、.．]\s*(.*)$/);
     const itemImgs = imgsByNo[String(curItemNo)] || [];
-    const imgsHtml = itemImgs.length ? `<div class="item-imgs">${itemImgs.map(u => `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">`).join('')}</div>` : '';
+    const imgsHtml = itemImgs.length ? `<div class="item-imgs">${itemImgs.map(u => `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.style.display='none'">`).join('')}</div>` : '';
     blocks.push(`
       <div class="item-block ${isFocus ? 'focus-item' : ''}" id="art-item-${curItemNo}">
         <div class="item-h"><span class="item-no">${esc(m ? m[1] : curItemNo)}</span><span>${highlightTerms(m ? m[2] : titleLine, hlTerms)}</span></div>
@@ -1591,9 +1354,9 @@ async function openArticle(id, focusItemNo = 0, prodId = null) {
   const idx = list.findIndex(x => x.id === id);
 
   document.getElementById('drawerNav').innerHTML = `
-    <button class="drawer-btn" id="prevArt" ${idx<=0?'disabled':''} onclick="stepArticle(-1)">上一篇</button>
-    <button class="drawer-btn" id="nextArt" ${idx<0||idx>=list.length-1?'disabled':''} onclick="stepArticle(1)">下一篇</button>
-    <span style="font-size:12px;color:var(--ink-muted);margin-left:4px">${idx>=0?`${idx+1} / ${list.length}`:''}</span>`;
+    <button type="button" class="drawer-btn" id="prevArt" ${idx<=0?'disabled':''} onclick="stepArticle(-1)">← 上一篇</button>
+    <button type="button" class="drawer-btn" id="nextArt" ${idx<0||idx>=list.length-1?'disabled':''} onclick="stepArticle(1)">下一篇 →</button>
+    <span style="font-size:12px;color:var(--ink-muted);margin-left:4px;font-variant-numeric:tabular-nums">${idx>=0?`${idx+1} / ${list.length}`:''}</span>`;
 
   document.getElementById('drawerBody').innerHTML = `<div class="empty-state"><h4>正在加载文章全文…</h4></div>`;
   openDrawerShell();
@@ -1609,7 +1372,7 @@ async function openArticle(id, focusItemNo = 0, prodId = null) {
         <div class="mentions-title">该商品共被博主推荐 ${prod.mentions.length} 次（点击切换历次评测）</div>
         <div class="mentions-list">
           ${prod.mentions.map(m => `
-            <button class="mention-pill ${m.article_id===id?'on':''}" onclick="openArticle('${esc(m.article_id)}', ${Number(m.no)||0}, ${prod.id})">
+            <button type="button" class="mention-pill ${m.article_id===id?'on':''}" onclick="openArticle('${esc(m.article_id)}', ${Number(m.no)||0}, ${prod.id})">
               ${esc(m.date)} · ${esc(m.article_title.slice(0, 18))}${m.article_title.length>18?'…':''}
             </button>`).join('')}
         </div>
@@ -1620,7 +1383,7 @@ async function openArticle(id, focusItemNo = 0, prodId = null) {
         <div class="toc-title">本篇好物直达（${a.items.length} 件）</div>
         <div class="toc-pills">
           ${a.items.map(it => `
-            <button class="toc-pill ${Number(focusItemNo)===Number(it.no)?'on':''}" onclick="jumpToItem(${Number(it.no)})">
+            <button type="button" class="toc-pill ${Number(focusItemNo)===Number(it.no)?'on':''}" onclick="jumpToItem(${Number(it.no)})">
               ${it.no}. ${esc(it.name)}
             </button>`).join('')}
         </div>
@@ -1675,7 +1438,14 @@ function closeDrawer() {
 }
 
 /* ---------- 交互动作 ---------- */
-function closeMobileRail() { document.getElementById('rail').classList.remove('open'); }
+function closeMobileRail() {
+  document.getElementById('rail').classList.remove('open');
+  document.getElementById('railBackdrop').classList.remove('open');
+}
+function toggleMobileRail() {
+  const open = document.getElementById('rail').classList.toggle('open');
+  document.getElementById('railBackdrop').classList.toggle('open', open);
+}
 function syncSearchInput() {
   const inp = document.getElementById('qInput');
   if (inp.value !== state.q) inp.value = state.q;
@@ -1754,6 +1524,7 @@ function hydrateKB(data) {
   P = KB.products || [];
   byId = Object.fromEntries(A.map(a => [a.id, a]));
   prodById = Object.fromEntries(P.map(p => [p.id, p]));
+  searchIndex = buildSearchIndex(A, P);
   state.lastArticles = A;
 
   catCounts = {}; sceneCounts = {}; sceneArtCounts = {}; albumCounts = {};
@@ -1795,7 +1566,7 @@ qInput.addEventListener('input', e => {
     renderRail();
     renderQuickBar();
     renderMain();
-  }, 120);
+  }, 80);
 });
 document.getElementById('qClear').onclick = () => {
   state.q = ''; state.subType = '';
@@ -1804,7 +1575,7 @@ document.getElementById('qClear').onclick = () => {
 };
 document.getElementById('closeDrawer').onclick = closeDrawer;
 document.getElementById('drawerBg').onclick = closeDrawer;
-document.getElementById('menuBtn').onclick = () => document.getElementById('rail').classList.toggle('open');
+document.getElementById('menuBtn').onclick = toggleMobileRail;
 
 (function initTheme() {
   const saved = localStorage.getItem('xy_theme');
@@ -1819,13 +1590,23 @@ document.getElementById('menuBtn').onclick = () => document.getElementById('rail
 })();
 
 document.addEventListener('keydown', e => {
+  const inInput = document.activeElement === qInput || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault(); qInput.focus(); qInput.select(); return;
+  }
   if (e.key === 'Escape') {
     if (document.getElementById('compareModalBg').classList.contains('open')) closeCompareModal();
     else if (document.getElementById('drawer').classList.contains('open')) closeDrawer();
-    else closeMobileRail();
+    else if (document.getElementById('rail').classList.contains('open')) closeMobileRail();
+    else if (document.activeElement === qInput) qInput.blur();
+    return;
   }
-  if (e.key === '/' && document.activeElement !== qInput) {
-    e.preventDefault(); qInput.focus(); qInput.select();
+  if (e.key === '/' && !inInput) {
+    e.preventDefault(); qInput.focus(); qInput.select(); return;
+  }
+  if (document.getElementById('drawer').classList.contains('open') && state.openArtId && !inInput) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepArticle(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepArticle(1); }
   }
 });
 
